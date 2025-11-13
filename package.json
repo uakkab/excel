@@ -1,0 +1,42 @@
+{
+  "name": "spreadsheet-app",
+  "version": "1.0.0",
+  "description": "Desktop spreadsheet application built with Electron, React, and Handsontable",
+  "main": "main.js",
+  "scripts": {
+    "start": "concurrently \"npm run dev\" \"wait-on http://localhost:5173 && electron .\"",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "electron": "electron .",
+    "package": "electron-builder"
+  },
+  "keywords": ["electron", "react", "spreadsheet", "handsontable"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.2.1",
+    "concurrently": "^8.2.2",
+    "electron": "^32.2.0",
+    "electron-builder": "^25.1.8",
+    "vite": "^5.0.10",
+    "wait-on": "^7.2.0"
+  },
+  "dependencies": {
+    "handsontable": "^14.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "build": {
+    "appId": "com.spreadsheet.app",
+    "productName": "SpreadsheetApp",
+    "files": [
+      "dist/**/*",
+      "main.js",
+      "preload.js"
+    ],
+    "directories": {
+      "output": "release"
+    }
+  }
+}
